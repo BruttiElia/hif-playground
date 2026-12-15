@@ -248,6 +248,7 @@ See [examples/](examples/README.md) for the full list.
 | Example | Description | Status |
 | ------- | ----------- | ------ |
 | [and2](examples/and2/README.md) | Two-input AND gate translated from Verilog to HIF and back | Ready |
+| [alu4](examples/alu4/README.md) | Fault injection with `muffin` on a 4-bit CPU ALU: fault list, instrumentation and a fault coverage campaign | Ready |
 
 ## Troubleshooting
 

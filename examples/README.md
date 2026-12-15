@@ -5,3 +5,4 @@ Each example lives in its own subdirectory, with its own `README.md` explaining 
 | Example | Description | Status |
 | ------- | ----------- | ------ |
 | [and2](and2/README.md) | Two-input AND gate translated from Verilog to HIF and back | Ready |
+| [alu4](alu4/README.md) | Fault injection with `muffin` on a 4-bit CPU ALU: fault list, instrumentation and a fault coverage campaign | Ready |
