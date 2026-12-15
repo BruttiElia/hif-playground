@@ -8,6 +8,30 @@ The idea is to cover three kinds of use:
 - **Running specific files** through the tools, to see how a given input is handled.
 - **Triggering problems on purpose**, with inputs that reproduce known limitations or bugs, so they can be studied and reported to the repository that owns them.
 
+Where to start:
+
+```mermaid
+flowchart TD
+    q{"What do you want to do?"}
+    q --> a["Build and run<br/>the whole stack"] --> a1["full-stack.md"]
+    q --> b["Work on a single project"] --> b1["README of that repository"]
+    q --> c["Try my own files"] --> c1["running-specific-files.md"]
+    q --> d["Reproduce a known problem"] --> d1["reproducing-problems.md"]
+    classDef core fill:#7cb7ff,stroke:#1d4ed8,stroke-width:2px,color:#111
+    classDef fe fill:#6ee7a0,stroke:#15803d,stroke-width:2px,color:#111
+    classDef be fill:#fdba74,stroke:#c2410c,stroke-width:2px,color:#111
+    classDef mu fill:#d8b4fe,stroke:#7e22ce,stroke-width:2px,color:#111
+    classDef rg fill:#fde047,stroke:#a16207,stroke-width:2px,color:#111
+    classDef hif fill:#f9a8d4,stroke:#be185d,stroke-width:2px,color:#111
+    classDef file fill:#67e8f9,stroke:#0e7490,stroke-width:2px,color:#111
+    classDef bad fill:#fca5a5,stroke:#b91c1c,stroke-width:2px,color:#111
+    classDef neutral fill:#e5e7eb,stroke:#4b5563,stroke-width:2px,color:#111
+    linkStyle default stroke:#8b949e,stroke-width:2px
+    class q rg
+    class a,b,c,d neutral
+    class a1,b1,c1,d1 file
+```
+
 ## Guides
 
 ### Build and run

@@ -4,6 +4,4 @@ Each example lives in its own subdirectory, with its own `README.md` explaining 
 
 | Example | Description | Status |
 | ------- | ----------- | ------ |
-| _TBD_   | _TBD_       | _TBD_  |
-
-TODO: add the first example.
+| [and2](and2/README.md) | Two-input AND gate translated from Verilog to HIF and back | Ready |

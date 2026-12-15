@@ -25,10 +25,70 @@ HIF (HDL-Independent Format) is an intermediate representation for hardware desc
 | [hif-muffin](https://github.com/hif-project/hif-muffin) | Automatic stuck-at fault injection on HIF designs | `muffin` |
 | [hif-regression](https://github.com/hif-project/hif-regression) | Cross-repository integration and regression testing | scripts only, nothing to link against |
 
-`hif-core` is the base of the stack: `hif-frontend`, `hif-backend` and `hif-muffin` all link against it. A typical flow through the tools is:
+### How the repositories depend on each other
 
-```text
-Verilog/VHDL -> hif-frontend -> HIF -> hif-muffin (optional) -> HIF -> hif-backend -> Verilog/VHDL
+`hif-core` is the base of the stack: `hif-frontend`, `hif-backend` and `hif-muffin` all link against it, so it must be built first. `hif-regression` only drives the others.
+
+```mermaid
+flowchart BT
+    core["<b>hif-core</b><br/>libhif.so<br/>HIF data model"]
+    fe["<b>hif-frontend</b><br/>verilog2hif<br/>vhdl2hif"]
+    be["<b>hif-backend</b><br/>hif2verilog<br/>hif2vhdl"]
+    mu["<b>hif-muffin</b><br/>muffin"]
+    rg["<b>hif-regression</b><br/>scripts"]
+    fe -- links --> core
+    be -- links --> core
+    mu -- links --> core
+    rg -. builds and tests .-> fe
+    rg -. builds and tests .-> be
+    rg -. builds and tests .-> mu
+    classDef core fill:#7cb7ff,stroke:#1d4ed8,stroke-width:2px,color:#111
+    classDef fe fill:#6ee7a0,stroke:#15803d,stroke-width:2px,color:#111
+    classDef be fill:#fdba74,stroke:#c2410c,stroke-width:2px,color:#111
+    classDef mu fill:#d8b4fe,stroke:#7e22ce,stroke-width:2px,color:#111
+    classDef rg fill:#fde047,stroke:#a16207,stroke-width:2px,color:#111
+    classDef hif fill:#f9a8d4,stroke:#be185d,stroke-width:2px,color:#111
+    classDef file fill:#67e8f9,stroke:#0e7490,stroke-width:2px,color:#111
+    classDef bad fill:#fca5a5,stroke:#b91c1c,stroke-width:2px,color:#111
+    classDef neutral fill:#e5e7eb,stroke:#4b5563,stroke-width:2px,color:#111
+    linkStyle default stroke:#8b949e,stroke-width:2px
+    class core core
+    class fe fe
+    class be be
+    class mu mu
+    class rg rg
+```
+
+### How a design flows through the tools
+
+Every tool reads or writes HIF, so HIF is the common format between them.
+
+```mermaid
+flowchart LR
+    src["Verilog / VHDL<br/>source"]
+    fe["hif-frontend<br/>verilog2hif / vhdl2hif"]
+    hif1(["HIF"])
+    mu["hif-muffin<br/>muffin<br/><i>optional</i>"]
+    hif2(["HIF"])
+    be["hif-backend<br/>hif2verilog / hif2vhdl"]
+    out["Verilog / VHDL<br/>output"]
+    src --> fe --> hif1 --> be --> out
+    hif1 -.-> mu -.-> hif2 -.-> be
+    classDef core fill:#7cb7ff,stroke:#1d4ed8,stroke-width:2px,color:#111
+    classDef fe fill:#6ee7a0,stroke:#15803d,stroke-width:2px,color:#111
+    classDef be fill:#fdba74,stroke:#c2410c,stroke-width:2px,color:#111
+    classDef mu fill:#d8b4fe,stroke:#7e22ce,stroke-width:2px,color:#111
+    classDef rg fill:#fde047,stroke:#a16207,stroke-width:2px,color:#111
+    classDef hif fill:#f9a8d4,stroke:#be185d,stroke-width:2px,color:#111
+    classDef file fill:#67e8f9,stroke:#0e7490,stroke-width:2px,color:#111
+    classDef bad fill:#fca5a5,stroke:#b91c1c,stroke-width:2px,color:#111
+    classDef neutral fill:#e5e7eb,stroke:#4b5563,stroke-width:2px,color:#111
+    linkStyle default stroke:#8b949e,stroke-width:2px
+    class src,out file
+    class fe fe
+    class be be
+    class mu mu
+    class hif1,hif2 hif
 ```
 
 ## Prerequisites
@@ -79,6 +139,8 @@ git clone https://github.com/hif-project/hif-regression.git
 ```
 
 ## Building the Full Stack
+
+This is the short version. For a step-by-step walkthrough with explanations and common errors, read [docs/full-stack.md](docs/full-stack.md).
 
 ### Manual build
 
@@ -151,29 +213,24 @@ Tests that depend on a sibling build or on `iverilog` are skipped, not failed, i
 
 ### Smoke test: Verilog to HIF and back
 
-Save this as `and2.v`:
+The [and2 example](examples/and2/README.md) takes a two-input AND gate through the first two tools and explains every step in detail.
 
-```verilog
-module and2(
-    input wire a,
-    input wire b,
-    output wire y
-);
-
-assign y = a & b;
-
-endmodule
+```mermaid
+flowchart LR
+    a["and2.v"] -- verilog2hif --> b(["and2.hif.xml"]) -- hif2verilog --> c["generated/and2.v"]
+    classDef core fill:#7cb7ff,stroke:#1d4ed8,stroke-width:2px,color:#111
+    classDef fe fill:#6ee7a0,stroke:#15803d,stroke-width:2px,color:#111
+    classDef be fill:#fdba74,stroke:#c2410c,stroke-width:2px,color:#111
+    classDef mu fill:#d8b4fe,stroke:#7e22ce,stroke-width:2px,color:#111
+    classDef rg fill:#fde047,stroke:#a16207,stroke-width:2px,color:#111
+    classDef hif fill:#f9a8d4,stroke:#be185d,stroke-width:2px,color:#111
+    classDef file fill:#67e8f9,stroke:#0e7490,stroke-width:2px,color:#111
+    classDef bad fill:#fca5a5,stroke:#b91c1c,stroke-width:2px,color:#111
+    classDef neutral fill:#e5e7eb,stroke:#4b5563,stroke-width:2px,color:#111
+    linkStyle default stroke:#8b949e,stroke-width:2px
+    class a,c file
+    class b hif
 ```
-
-Then translate it to HIF and regenerate Verilog from it:
-
-```sh
-verilog2hif and2.v -o and2.hif.xml
-mkdir -p generated
-hif2verilog and2.hif.xml -D generated
-```
-
-The regenerated `generated/and2.v` should contain the same `and2` module, with the same ports and an `always @( a, b )` block assigning `y <= a & b`.
 
 ### Cross-repository regression
 
@@ -186,11 +243,11 @@ python3 scripts/run_regression.py --manifest-label develop
 
 ## Examples
 
-TODO: List of the available examples, each with a short description and a link.
+See [examples/](examples/README.md) for the full list.
 
 | Example | Description | Status |
 | ------- | ----------- | ------ |
-| _TBD_   | _TBD_       | _TBD_  |
+| [and2](examples/and2/README.md) | Two-input AND gate translated from Verilog to HIF and back | Ready |
 
 ## Troubleshooting
 
