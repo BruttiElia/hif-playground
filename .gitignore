@@ -1,0 +1,7 @@
+# Local checkouts and build output
+.workspace/
+build/
+
+# Generated output from the examples
+generated/
+*.hif.xml
