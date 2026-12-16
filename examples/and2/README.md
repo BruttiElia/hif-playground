@@ -303,3 +303,4 @@ rm -rf generated *.hif *.hif.xml
 - Change `a & b` into `a | b` in `and2.v`, run both steps again and see what changes in the HIF and in the generated Verilog.
 - Add a third input `c` and make `y = a & b & c`.
 - Run `verilog2hif -h` and `hif2verilog -h` to see all the options of each tool.
+- Do the same round trip starting from VHDL in the [adder_reg example](../adder_reg/README.md).

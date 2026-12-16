@@ -248,7 +248,9 @@ export LD_LIBRARY_PATH=$PWD/hif-core/build:$LD_LIBRARY_PATH
 
 ```sh
 verilog2hif --version
+vhdl2hif --version
 hif2verilog --version
+hif2vhdl --version
 muffin --version
 ```
 
@@ -267,7 +269,7 @@ A test that needs a sibling build or `iverilog` and does not find it is skipped,
 
 ### A real round trip
 
-Run the first example, [and2](../examples/and2/README.md). It translates a small Verilog module to HIF and regenerates Verilog from it, using `verilog2hif` and `hif2verilog` by hand.
+Run the first example, [and2](../examples/and2/README.md). It translates a small Verilog module to HIF and regenerates Verilog from it, using `verilog2hif` and `hif2verilog` by hand. To check the VHDL tools, `vhdl2hif` and `hif2vhdl`, run [adder_reg](../examples/adder_reg/README.md) too.
 
 ## 6. Next steps
 

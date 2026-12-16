@@ -1,6 +1,6 @@
 # HIF Playground
 
-A collection of examples showing how to build the full HIF stack from source.
+Guides and hands-on examples for the HIF toolchain: build the full stack from source, run Verilog and VHDL designs through each tool, and reproduce the known problems.
 
 ## Table of Contents
 
@@ -195,7 +195,9 @@ export LD_LIBRARY_PATH=$PWD/hif-core/build:$LD_LIBRARY_PATH
 
 ```sh
 verilog2hif --version
+vhdl2hif --version
 hif2verilog --version
+hif2vhdl --version
 muffin --version
 ```
 
@@ -213,7 +215,7 @@ Tests that depend on a sibling build or on `iverilog` are skipped, not failed, i
 
 ### Smoke test: Verilog to HIF and back
 
-The [and2 example](examples/and2/README.md) takes a two-input AND gate through the first two tools and explains every step in detail.
+The [and2 example](examples/and2/README.md) takes a two-input AND gate through the first two tools and explains every step in detail. For the same check starting from VHDL, see the [adder_reg example](examples/adder_reg/README.md).
 
 ```mermaid
 flowchart LR
@@ -250,6 +252,7 @@ See [examples/](examples/README.md) for the full list.
 | [and2](examples/and2/README.md) | Two-input AND gate translated from Verilog to HIF and back | Ready |
 | [alu4](examples/alu4/README.md) | Fault injection with `muffin` on a 4-bit CPU ALU: fault list, instrumentation and a fault coverage campaign | Ready |
 | [rv32i](examples/rv32i/README.md) | Fault list and instrumentation of a RISC-V CPU, and where the flow stops (memory arrays) | Ready |
+| [adder_reg](examples/adder_reg/README.md) | A registered full adder written in VHDL, translated to VHDL and to Verilog, and where Verilog to VHDL stops (variables in the architecture) | Ready |
 
 ## Troubleshooting
 
