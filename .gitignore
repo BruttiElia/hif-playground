@@ -19,6 +19,9 @@ VHDL2HIF_*
 *.log
 *.vcd
 *.vvp
+a.out
+# GHDL library index, written when a VHDL file is analyzed with ghdl -a
+*.cf
 
 # Editors and OS
 .vscode/
